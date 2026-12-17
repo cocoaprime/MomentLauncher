@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Android cannot express a user-supplied private IPv4 range here. ServerAddress
+         enforces the per-address opt-in before the sole HTTP client can open a URL.
+         Do not add a second cleartext consumer or disable platform TLS checks. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

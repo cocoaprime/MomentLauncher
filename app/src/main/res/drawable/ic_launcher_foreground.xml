@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The two panels and play cutout remain distinct in a themed icon. -->
+    <path android:fillColor="@color/moment_mint" android:fillType="evenOdd"
+        android:pathData="M36,29 H72 Q80,29 80,37 V50 Q80,58 72,58 H36 Q28,58 28,50 V37 Q28,29 36,29 Z
+                          M48,36 Q48,34 50,35 L64,42 Q67,43.5 64,45 L50,52 Q48,53 48,51 Z" />
+    <path android:fillColor="#A6C8ED" android:fillType="evenOdd"
+        android:pathData="M36,63 H72 Q80,63 80,71 Q80,79 72,79 H36 Q28,79 28,71 Q28,63 36,63 Z
+                          M38,68 H54 A3,3 0,0 1,54 74 H38 A3,3 0,0 1,38 68 Z
+                          M68,66 A5,5 0,1 0,68 76 A5,5 0,1 0,68 66 Z" />
+    <path android:fillColor="#FFD166"
+        android:pathData="M68,68 A3,3 0,1 0,68 74 A3,3 0,1 0,68 68 Z" />
+</vector>

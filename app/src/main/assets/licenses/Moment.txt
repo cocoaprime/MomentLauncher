@@ -1,0 +1,10 @@
+Moment Launcher 0.21.1
+Copyright 2026 cocoaprime and Moment contributors
+
+You may redistribute and modify Moment under the GNU General Public License
+as published by the Free Software Foundation, version 3 or any later version.
+Moment is provided without warranty, including any implied warranty of
+merchantability or fitness for a particular purpose. See GPL-3.0.txt.
+
+Corresponding source for this version
+https://github.com/cocoaprime/MomentLauncher/tree/v0.21.1
