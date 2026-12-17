@@ -40,6 +40,7 @@ Use **Start → Settings & diagnostics → Check for updates** to check immediat
 - [ ] Add setup wizards for emulators and library storage locations.
 - [ ] Add background customisation and refine the interface.
 - [ ] Improve the first launch experience and Home screen.
+- [ ] Screenscraper integration for metadata w/o RoMM server.
 
 ## Licence
 
