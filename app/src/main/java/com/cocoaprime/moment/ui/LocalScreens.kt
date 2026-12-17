@@ -282,7 +282,7 @@ internal fun LocalDetailsScreen(
                     game.folderOnly && profile == null -> "From ${model.folder?.name}. Discovery only."
                     game.folderOnly -> "From ${model.folder?.name}. Select this file directly to keep it independent of the folder."
                     platform != GamePlatform.GAMECUBE -> "Selected document · ${platform.label}"
-                    else -> "To add another game, open Settings & diagnostics → Quick setup from the Start menu."
+                    else -> "Add games to your library folder, then rescan from the Start menu."
                 }.let { if (downloaded && game?.missing == true) it else model.notice ?: it },
                     color = if (recover || problem != null || game?.missing == true) Warning else Muted, fontSize = 14.sp)
                 if (recover) {
@@ -338,6 +338,8 @@ internal fun LocalDetailsScreen(
                 MenuButton("remove", 50, onClick = model::askToRemove, enabled = !model.writing, outlined = true) {
                     Text(if (downloaded) "Remove download" else "Remove from library", color = Warning)
                 }
+                if (!downloaded) MenuButton("delete", 51, onClick = model::askToDelete,
+                    enabled = !model.writing, outlined = true) { Text("Delete from device", color = Warning) }
                 val description = game.description.ifBlank { model.metadata(game)?.summary.orEmpty() }
                 if (description.isNotBlank()) Text(description, color = Muted,
                     modifier = Modifier.menuControl("notes", 60, onActivate = {}).padding(8.dp))
@@ -351,17 +353,21 @@ internal fun RemoveGameScreen(model: MomentViewModel) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)) {
         val downloaded = model.localGame?.download != null
-        Text(if (downloaded) "Delete this download?" else "Remove from Moment?",
+        val deleting = model.deletingFile
+        Text(if (deleting) "Delete from device?" else if (downloaded) "Delete this download?" else "Remove from Moment?",
             color = Color.White, style = MaterialTheme.typography.headlineMedium)
         Text(model.localGame?.name.orEmpty(), color = Mint, fontWeight = FontWeight.Bold)
-        Text(if (downloaded) "Deletes Moment’s saved file, its library entry and preferences. Your server and imported files stay unchanged."
+        Text(if (deleting) "Permanently deletes the selected game file, its library entry and preferences. This cannot be undone. Your RoMM server, saves and other files stay unchanged."
+            else if (downloaded) "Deletes Moment’s saved file, its library entry and preferences. Your server and imported files stay unchanged."
             else "This removes the library entry and its preferences. The original game file stays on your device.",
             color = Muted)
-        if (model.localGame?.childUri != null) Text("A new scan can add this file again.", color = Muted)
+        if (deleting && model.localGame?.platform == GamePlatform.PSX)
+            Text("Only the selected CUE or M3U file is deleted. Companion discs and tracks are kept because other games may use them.", color = Muted)
+        if (!deleting && model.localGame?.childUri != null) Text("A new scan can add this file again.", color = Muted)
         model.fileError?.let { Text(it, color = Warning) }
         MenuButton("back", 0, onClick = { model.back() }, enabled = !model.importing) { Text("Cancel") }
         MenuButton("confirmRemove", 10, onClick = model::removeSelected, enabled = !model.importing, outlined = true) {
-            Text(if (downloaded) "Delete download" else "Remove entry", color = Warning)
+            Text(if (deleting) "Permanently delete file" else if (downloaded) "Delete download" else "Remove entry", color = Warning)
         }
     }
 }

@@ -405,7 +405,7 @@ private fun GridHeader(model: MomentViewModel, compact: Boolean, position: Int, 
 private fun Tile(model: MomentViewModel, id: String, focused: Boolean, enabled: Boolean, modifier: Modifier, tap: () -> Unit) {
     val local = model.localAt(id)
     val remote = if (local == null) model.remoteAt(id) else null
-    val copy = local ?: remote?.let(model::linkedGame)
+    val copy = local ?: remote?.let { model.linkedGame(it) ?: model.installed(it) }
     val title = copy?.customTitle?.takeIf { it.isNotBlank() } ?: remote?.title
         ?: local?.let { model.metadata(it)?.title ?: it.title } ?: return
     val system = local?.platform?.label ?: remote?.platform?.name.orEmpty()
@@ -435,6 +435,8 @@ private fun Tile(model: MomentViewModel, id: String, focused: Boolean, enabled: 
     }.then(if (focused) Modifier.border(3.dp, Seafoam, RoundedCornerShape(13.dp)) else Modifier)
         .padding(5.dp).clip(frame).background(Graphite).clickable(enabled = enabled, role = Role.Button, onClick = tap)) {
         Cover(model, copy, remote, title, system, true)
+        if (remote != null && (copy == null || copy.missing || copy.folderOnly && model.folder?.unavailable == true))
+            Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = .22f)))
         if (badge.isNotEmpty()) Text(badge, Modifier.align(Alignment.TopEnd).padding(4.dp)
             .background(Color(0xEC090B11), RoundedCornerShape(5.dp)).padding(horizontal = 5.dp, vertical = 1.dp),
             fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Seafoam)

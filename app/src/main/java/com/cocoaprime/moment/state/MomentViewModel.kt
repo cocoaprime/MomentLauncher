@@ -1052,8 +1052,17 @@ class MomentViewModel internal constructor(
         }
     }
 
+    var deletingFile by mutableStateOf(false)
+        private set
+
+    fun askToDelete() {
+        askToRemove()
+        if (page == Page.REMOVE_GAME && !writing) deletingFile = true
+    }
+
     fun askToRemove() {
         if (localGame == null || writing) return
+        deletingFile = false
         clearFileError()
         update(navigation.copy(page = Page.REMOVE_GAME, focus = navigation.focus + (Page.REMOVE_GAME to "back")))
     }
@@ -1063,10 +1072,11 @@ class MomentViewModel internal constructor(
         val game = localGame ?: return
         if (writing || page != Page.REMOVE_GAME) return
         val previousIndex = results.position[game.key] ?: 0
+        val deleteFile = deletingFile
         importing = true
         viewModelScope.launch {
             try {
-                library = withContext(Dispatchers.IO) { repository.remove(game) }
+                library = withContext(Dispatchers.IO) { repository.remove(game, deleteFile) }
                 val visible = browse.results(library, navigation.favourites, recent).games
                 val nextKey = visible.getOrNull(previousIndex)?.key ?: visible.lastOrNull()?.key
                     ?: games.firstOrNull()?.key ?: "local"
@@ -1079,12 +1089,15 @@ class MomentViewModel internal constructor(
                     favourites = navigation.favourites - game.key,
                     focus = navigation.focus + (Page.CATALOGUE to nextKey) + (Page.LOCAL_DETAILS to "back"),
                 ))
-                notice = if (game.download != null) "Download removed. Your server and imported files are unchanged."
+                notice = if (deleteFile) "Game file deleted from this device. Your server is unchanged."
+                    else if (game.download != null) "Download removed. Your server and imported files are unchanged."
                     else "Removed from Moment. The file is still on your device."
             } catch (cancelled: CancellationException) {
                 throw cancelled
-            } catch (_: Exception) {
-                fileError = if (game.download != null) "Removal incomplete. Check storage and retry."
+            } catch (failure: Exception) {
+                fileError = if (deleteFile) (failure as? LibraryProblem)?.explanation
+                    ?: "Deletion incomplete. Check folder write access and rescan before retrying."
+                    else if (game.download != null) "Removal incomplete. Check storage and retry."
                     else "Couldn’t remove this game. Your file is unchanged."
             } finally {
                 importing = false

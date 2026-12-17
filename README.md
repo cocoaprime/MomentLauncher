@@ -51,3 +51,9 @@ Moment is free software under the [GNU General Public License v3.0 or later](LIC
 [Report a problem](SUPPORT.md) · [Contribute](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a security issue](SECURITY.md)
 
 Moment is an independent project. The emulator and server projects linked here maintain their own software.
+
+### Managing local games
+
+Quick setup uses **Library folder** to discover games automatically. To free space, open a local game's Details and choose **Delete from device**, then confirm **Permanently delete file**. This deletes the selected ROM file and its library entry; saves and the RoMM server are unchanged. For CUE/M3U entries, companion tracks and discs are kept because they may be shared. The folder must allow writing. **Remove from library** keeps the original file, so scanning can add it again. Moment's internal downloads retain their **Remove download** action.
+
+In the game grid, RoMM games without an available local copy have slightly darker covers. Installed games retain normal brightness; focus outlines and status badges remain visible.

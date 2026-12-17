@@ -287,8 +287,12 @@ class LocalGameStore internal constructor(
             arrayOf<Any>(game.id, game.uri.toString()))
     }
 
-    @Synchronized fun remove(game: LocalGame): Library {
+    @Synchronized fun remove(game: LocalGame, deleteFile: Boolean = false): Library {
         if (game.download != null) return downloads.remove(game)
+        val current = database.readableDatabase.library().byKey[game.key]
+        check(current?.uri == game.uri && current.childUri == game.childUri)
+        if (deleteFile && !documents.delete(game.childUri ?: game.uri))
+            throw LibraryProblem("Couldn’t delete the game file. Check that the library folder allows writing, then retry.")
         val result = database.writableDatabase.transaction {
             check(delete("game", "id = ? AND uri = ?", arrayOf(game.id.toString(), game.uri.toString())) == 1)
             library()

@@ -18,6 +18,7 @@ internal interface DocumentAccess {
     fun revokeLaunch(uri: Uri) {}
     fun validate(uri: Uri, name: String, platform: GamePlatform): List<Uri> = emptyList()
     fun canOpen(uri: Uri): Boolean
+    fun delete(uri: Uri): Boolean = false
     fun input(uri: Uri): java.io.InputStream? = null
 }
 
@@ -96,5 +97,10 @@ internal class AndroidDocuments(context: Context) : DocumentAccess {
     }
 
     override fun input(uri: Uri) = resolver.openInputStream(uri)
+    override fun delete(uri: Uri): Boolean {
+        val mime = resolver.getType(uri) ?: throw LibraryProblem("Storage is unavailable. Reconnect it and retry.")
+        require(mime != DocumentsContract.Document.MIME_TYPE_DIR)
+        return DocumentsContract.deleteDocument(resolver, uri)
+    }
     override fun canOpen(uri: Uri) = resolver.openFileDescriptor(uri, "r")?.use { true } == true
 }

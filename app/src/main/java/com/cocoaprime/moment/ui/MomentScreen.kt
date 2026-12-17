@@ -98,7 +98,7 @@ fun MomentScreen(
             ) { Text("Opening WatermelonDS…", color = Color.White) }
             passive -> LocalArtworkScreen(model.launchGame, model, passive = true)
             !isMain && model.inSetup -> SetupCompanion(model)
-            isMain && model.page == Page.SETUP -> SetupScreen(model, hasSecondScreen, onPickGame)
+            isMain && model.page == Page.SETUP -> SetupScreen(model, hasSecondScreen)
             model.browsingRemote -> RemoteScreen(model, isMain, hasSecondScreen, catalogueHere, canLaunchOnSecondDisplay, onPlayGame)
             isMain && model.page == Page.SERVER -> ServerScreen(model, model.connection(LocalContext.current))
             isMain && (model.page == Page.EMULATORS || model.page == Page.GAME_ROUTE) -> EmulatorSettings(model)
