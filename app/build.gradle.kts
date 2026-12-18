@@ -14,8 +14,8 @@ android {
         manifestPlaceholders["appLabel"] = "@string/app_name"
         minSdk = 30
         targetSdk = 37
-        versionCode = 87
-        versionName = "0.21.2"
+        versionCode = 88
+        versionName = "0.21.3"
     }
 
     buildTypes {

@@ -436,7 +436,7 @@ private fun Tile(model: MomentViewModel, id: String, focused: Boolean, enabled: 
         .padding(5.dp).clip(frame).background(Graphite).clickable(enabled = enabled, role = Role.Button, onClick = tap)) {
         Cover(model, copy, remote, title, system, true)
         if (remote != null && (copy == null || copy.missing || copy.folderOnly && model.folder?.unavailable == true))
-            Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = .22f)))
+            Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = .55f)))
         if (badge.isNotEmpty()) Text(badge, Modifier.align(Alignment.TopEnd).padding(4.dp)
             .background(Color(0xEC090B11), RoundedCornerShape(5.dp)).padding(horizontal = 5.dp, vertical = 1.dp),
             fontWeight = FontWeight.Bold, fontSize = 13.sp, color = Seafoam)
